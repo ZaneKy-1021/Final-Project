@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZEIR | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --purple-nav: #9400d3;
+      --purple-dark: #4b006e;
+      --purple-hover: #7a00ad;
+      --purple-tint: #f5e6ff;
+      --border-divider: #cccccc;
+      --text-dark: #111111;
+      --text-white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .nav-container {
+      width: 94%;
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      height: 100%;
+    }
+
+    .nav-links a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 400;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.85;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--text-white);
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav-toggle-label span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--text-white);
+      border-radius: 2px;
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      width: 100%;
+      height: 360px;
+      background:
+        url('banner.png') center/cover no-repeat,
+        linear-gradient(125deg, #2e004f 0%, #9400d3 28%, #150024 52%, #b026ff 76%, #2e004f 100%);
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 0.98rem;
+      font-weight: 400;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-solid {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      border: 1px solid var(--purple-nav);
+    }
+
+    .btn-solid:hover {
+      background-color: var(--purple-hover);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--purple-nav);
+      border: 1px solid var(--purple-nav);
+    }
+
+    .btn-outline:hover {
+      background-color: #f8ebff;
+    }
+
+    /* SECTION 1: FIND YOUR STYLE (CLOTHINGS SLIDESHOW) */
+    .style-section {
+      background-color: var(--purple-tint);
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .split-grid {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .split-text {
+      flex: 1;
+    }
+
+    .style-section .split-text {
+      text-align: right;
+    }
+
+    .section-display-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .style-section .section-display-title {
+      color: var(--purple-dark);
+    }
+
+    .split-desc {
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .style-section .split-desc {
+      color: #222222;
+    }
+
+    /* PURE CSS SLIDESHOW */
+    .slideshow-box {
+      flex: 1;
+      position: relative;
+      height: 310px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(75, 0, 110, 0.12);
+    }
+
+    .slideshow-box a {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      animation: slideFade 16s infinite;
+    }
+
+    .slideshow-box a:nth-child(1) { animation-delay: 0s; }
+    .slideshow-box a:nth-child(2) { animation-delay: 4s; }
+    .slideshow-box a:nth-child(3) { animation-delay: 8s; }
+    .slideshow-box a:nth-child(4) { animation-delay: 12s; }
+
+    .slideshow-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @keyframes slideFade {
+      0% { opacity: 0; z-index: 1; }
+      5% { opacity: 1; z-index: 2; }
+      25% { opacity: 1; z-index: 2; }
+      30% { opacity: 0; z-index: 1; }
+      100% { opacity: 0; z-index: 1; }
+    }
+
+    /* SECTION 2: FOR "YOU" FINDS (PRODUCTS SLIDESHOW) */
+    .foryou-section {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 48px 0;
+      margin-top: 14px;
+    }
+
+    .foryou-section .split-text {
+      text-align: left;
+    }
+
+    .foryou-section .section-display-title {
+      color: var(--text-white);
+    }
+
+    .foryou-section .split-desc {
+      color: #f3e6ff;
+    }
+
+    /* SECTION HEADING BADGE */
+    .section-tag-wrap {
+      padding: 36px 0 22px 0;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+    }
+
+    .section-plain-heading {
+      font-size: 1.05rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dark);
+      padding: 32px 0 22px 0;
+    }
+
+    /* LATEST PRODUCTS (4-COLUMN CLOTHING GRID) */
+    .latest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-card-img {
+      display: block;
+      background-color: #f4f4f4;
+      border-radius: 4px;
+      overflow: hidden;
+      height: 230px;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card-img:hover {
+      transform: scale(1.02);
+    }
+
+    .product-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-card-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      color: var(--purple-dark);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .product-card-price {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #333333;
+      margin-bottom: 4px;
+    }
+
+    /* MORE PRODUCTS (2x2 HORIZONTAL PRODUCT CARDS) */
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      padding-bottom: 48px;
+    }
+
+    .more-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .more-card-img {
+      flex: 0 0 185px;
+      height: 185px;
+      background-color: #f4f4f4;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .more-card-img:hover {
+      transform: scale(1.02);
+    }
+
+    .more-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .more-card-actions {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .more-card-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      color: var(--purple-dark);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .more-card-price {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #333333;
+    }
+
+    /* STILL LOOKING FOR MORE BANNER + TIKTOK SHOWCASE */
+    .showcase-banner {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 14px 0;
+    }
+
+    .showcase-banner h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .showcase-body {
+      padding: 36px 0 48px 0;
+    }
+
+    .showcase-quote {
+      flex: 1.2;
+      font-size: 0.98rem;
+      color: #222222;
+      line-height: 1.7;
+    }
+
+    .showcase-cta {
+      flex: 0.8;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .showcase-visual {
+      width: 100%;
+      height: 150px;
+      border-radius: 6px;
+      background:
+        url('tiktok-showcase.png') center/cover no-repeat,
+        linear-gradient(135deg, #111111 0%, #4b006e 60%, #9400d3 100%);
+      color: var(--text-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .showcase-visual span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .showcase-visual small {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    /* FOOTER */
+    .footer-banner {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 24px 0 28px 0;
+    }
+
+    .footer-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      font-weight: 400;
+      max-width: 900px;
+    }
+
+    .footer-bottom {
+      background-color: #ffffff;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.8rem;
+      color: #333333;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 960px) {
+      .latest-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .more-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: auto;
+        background-color: var(--purple-nav);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 5%;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .nav-links a {
+        width: 100%;
+        height: auto;
+        padding: 14px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .nav-links a.active::after {
+        display: none;
+      }
+
+      .nav-toggle:checked ~ .nav-links {
+        max-height: 300px;
+        padding-bottom: 12px;
+      }
+
+      .hero-banner {
+        height: 210px;
+      }
+
+      .split-grid {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .style-section .split-text,
+      .foryou-section .split-text {
+        text-align: left;
+      }
+
+      .slideshow-box {
+        width: 100%;
+        height: 250px;
+      }
+
+      .latest-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .more-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .more-card-img {
+        flex: none;
+        width: 100%;
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">AZEIR</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="clothings.html">Clothings</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="#search" class="search-icon" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner" role="img" aria-label="AZEIR Featured Banner"></div>
+
+    <!-- FIND YOUR STYLE (CLOTHINGS SLIDESHOW) -->
+    <section class="style-section">
+      <div class="container split-grid">
+        <div class="split-text">
+          <h1 class="section-display-title">Find Your Style</h1>
+          <p class="split-desc">
+            Browse through a wide selection of products and keep an eye out for the pieces that catch your attention. Explore different designs, compare your favorites, and discover the items that best match your personal taste.
+          </p>
+          <a href="clothings.html" class="btn btn-solid">Browse For More</a>
+        </div>
+
+        <div class="slideshow-box" aria-label="Clothing Highlights Slideshow">
+          <a href="lostchild.html"><img src="lostchild.png" alt="LOSTCHILD TLG Boxy Cropped Tee"></a>
+          <a href="wassup.html"><img src="wassup.png" alt="WASSUP Basic Boxy Cropped T-Shirt"></a>
+          <a href="spectee.html"><img src="spectee.png" alt="SpecteeMNL Plain Boxy Semi-Cropped T-Shirt"></a>
+          <a href="topshion.html"><img src="topshion.png" alt="TOPSHION Mens Retro Knitted Polo Shirt"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR "YOU" FINDS (PRODUCTS SLIDESHOW) -->
+    <section class="foryou-section">
+      <div class="container split-grid">
+        <div class="slideshow-box" aria-label="Products Highlights Slideshow">
+          <a href="yodevoe.html"><img src="minifan.png" alt="Yodevoe M02 Turbo Fan Mini Fan"></a>
+          <a href="orashare.html"><img src="powerbank.png" alt="Orashare PNC03 3000mAh Mini Power Bank"></a>
+          <a href="jspray.html"><img src="Jspray.png" alt="J Spray Fragrance Body Spray 60ml"></a>
+          <a href="metrosunnies.html"><img src="metrosunnies.png" alt="MetroSunnies Zola Sunnies Polarized Sunglasses"></a>
+        </div>
+
+        <div class="split-text">
+          <h2 class="section-display-title">For "YOU" Finds</h2>
+          <p class="split-desc">
+            Explore a handpicked selection of items chosen with your preferences in mind. Take a look through pieces tailored to your vibe, spot the ones that stand out, and find your next favorite addition.
+          </p>
+          <a href="products.html" class="btn btn-solid">Browse For More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST PRODUCTS (4 CLOTHING ITEMS) -->
+    <section class="container">
+      <div class="section-tag-wrap">
+        <span class="section-tag">LATEST PRODUCTS</span>
+      </div>
+
+      <div class="latest-grid">
+        <!-- CLOTHING 1 -->
+        <article class="product-card">
+          <a href="lostchild.html" class="product-card-img">
+            <img src="lostchild.png" alt="LOSTCHILD TLG">
+          </a>
+          <a href="lostchild.html" class="product-card-title">LOSTCHILD "TLG"</a>
+          <p class="product-card-price">204 - 250 PHP</p>
+          <a href="https://www.tiktok.com/view/product/1730769698740995597?_d=f1jljchj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919148983011090%22%2C%22sc%22%3A%22copy%22%7D&checksum=606247221303f267c94d7225f890e0e00f15129213f433818478f16f6840b181&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUgQMO1ARhKYItlGuaebEBIIBLgEP8i1G74YKt7gtUVAVOdjujkp-QKBXaKA9a1QcVzlMa0WKII-vqCrt2RRzP_PQ-ypd9yzMArQaxtERHwuxhBf3RQ3CWTwbhx31Bpu4kBCZou0b7ESAbSZdwH6pw3Nlc9zXufBbDK7fQdFjKBynKoj_qeXdnafGUuuThemF0M6OadTB9Ba8zcwYxodc6t7Lj_Asu0EjqaUM7Lss9pF7gq7oD-gDGYBDy5ccVI91e5vAv7w9gyi9Xv9kqgYg8wf-W7cIF12I6jyn0mb6AW4JC2AmoyP4E84yXpcV8qd4IGJdS4s6iW8oSCYXUHgTrpBaDJ0ftCf26S8Jj4feY5-enmeGpV4u-llcwKZa6_M1SB_3EA3gpoEmiG1XwpOhyrPCL1gL7qnNcSu5TdYTaykjUwQQG51r4EMxnsObkA2hK6y5g&og_info=%7B%22title%22%3A%22Male+and+female+couple+outfit+Boxy+Cropped+T-shirt+Blue+Lips+American+Retro+Dark+Series+Print+Loose+and+Comfortable+Short+Sleeve+Summer+Clothing+for+Men+and+Women%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fbc77c1f99a31400bb49013d9221d6b66~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=c75decf2-093a-4784-b614-12677681865f&share_region=PH&social_share_type=15&timestamp=1796733696&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+          <a href="cart.html#lostchild" class="btn btn-outline">Add to Cart</a>
+        </article>
+
+        <!-- CLOTHING 2 -->
+        <article class="product-card">
+          <a href="wassup.html" class="product-card-img">
+            <img src="wassup.png" alt="WASSUP T-Shirt">
+          </a>
+          <a href="wassup.html" class="product-card-title">WASSUP T-SHIRT</a>
+          <p class="product-card-price">148 PHP</p>
+          <a href="https://www.tiktok.com/view/product/1732401522125932463?_d=f1jljchj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919148983011090%22%2C%22sc%22%3A%22copy%22%7D&checksum=a0d2f0c0f9705b2cf28ba222bd0e632f88c2bd94194a0bc97ba25a41e5bb4e46&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMO1ARhKYItlGuaebEBIIBLwEP8i1G74YKt7gtUVAVOdjujkp-QKBXaKA9a1QcVzlMa0WKII-vqCrt2RRzP_PQ-ypd9yzMArQaxtERHwuxhBf3RQ3CWTwbhx31Bpu4kBCZou0b7ESAbSZdwH6pw3Nlc9zXufBbDK7fQdFjKBynKoj_qeXdnafGUuuThemF0M6OadTB9Ba8zcwYxodc6t7Lj_Asu0EjqaUM7Lss9pF7gq7oD-gDGYBDy5ccVI91e5vAv7w9gyi9Xv9kqgYg8wf-W7cIF12I6jyn0mb6AW4JC2AmoyP4E84yXpcV8qd4IGJdS4s6iW8oSCYXUHgTrpBaDJ0ftCf26S8Jj4feY5-enmeGpV4u-llcwKZa6_M1SB_3EA3gpoEmiG1XwpOhyrPCL1gL7qnNcSu5TdYTaykjUwQQG51r4EMxnsObkA2g5K7g4Q&og_info=%7B%22title%22%3A%22WASSUP.Fashion+Basic+T-shirt+Boxy+Cropped+Oversized+Tshirt+Round+Neck+Top+for+Men+Women%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fe3847760b9e54fffaea1dc884c356fb0~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=c75decf2-093a-4784-b614-12677681865f&share_region=PH&social_share_type=15&timestamp=1796733696&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+          <a href="cart.html#wassup" class="btn btn-outline">Add to Cart</a>
+        </article>
+
+        <!-- CLOTHING 3 -->
+        <article class="product-card">
+          <a href="spectee.html" class="product-card-img">
+            <img src="spectee.png" alt="SpecteeMNL T-Shirt">
+          </a>
+          <a href="spectee.html" class="product-card-title">SPECTEEMNL T-SHIRT</a>
+          <p class="product-card-price">159 PHP</p>
+          <a href="https://www.tiktok.com/view/product/1730427803281099681?_d=f1jljchj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919148983011090%22%2C%22sc%22%3A%22copy%22%7D&checksum=a0d2f0c0f9705b2cf28ba222bd0e632f88c2bd94194a0bc97ba25a41e5bb4e46&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMO1ARhKYItlGuaebEBIIBLwEP8i1G74YKt7gtUVAVOdjujkp-QKBXaKA9a1QcVzlMa0WKII-vqCrt2RRzP_PQ-ypd9yzMArQaxtERHwuxhBf3RQ3CWTwbhx31Bpu4kBCZou0b7ESAbSZdwH6pw3Nlc9zXufBbDK7fQdFjKBynKoj_qeXdnafGUuuThemF0M6OadTB9Ba8zcwYxodc6t7Lj_Asu0EjqaUM7Lss9pF7gq7oD-gDGYBDy5ccVI91e5vAv7w9gyi9Xv9kqgYg8wf-W7cIF12I6jyn0mb6AW4JC2AmoyP4E84yXpcV8qd4IGJdS4s6iW8oSCYXUHgTrpBaDJ0ftCf26S8Jj4feY5-enmeGpV4u-llcwKZa6_M1SB_3EA3gpoEmiG1XwpOhyrPCL1gL7qnNcSu5TdYTaykjUwQQG51r4EMxnsObkA2g5K7g4Q&og_info=%7B%22title%22%3A%22SpecteeMNL+Plain+Boxy+Semi-Cropped+T-shirt+Trendy+for+Men+Women%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fc2456ba262594a7180758cc3e5a65928~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=c75decf2-093a-4784-b614-12677681865f&share_region=PH&social_share_type=15&timestamp=1796733696&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+          <a href="cart.html#spectee" class="btn btn-outline">Add to Cart</a>
+        </article>
+
+        <!-- CLOTHING 4 -->
+        <article class="product-card">
+          <a href="topshion.html" class="product-card-img">
+            <img src="topshion.png" alt="TOPSHION Polo Shirt">
+          </a>
+          <a href="topshion.html" class="product-card-title">TOPSHION POLO SHIRT</a>
+          <p class="product-card-price">168 PHP</p>
+          <a href="https://vt.tiktok.com/ZS9fb7ML4qcwt-JNvYq/" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+          <a href="cart.html#topshion" class="btn btn-outline">Add to Cart</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- MORE PRODUCTS (4 EVERYDAY ESSENTIALS) -->
+    <section class="container">
+      <h2 class="section-plain-heading">MORE PRODUCTS</h2>
+
+      <div class="more-grid">
+        <!-- PRODUCT 1 -->
+        <article class="more-card">
+          <a href="yodevoe.html" class="more-card-img">
+            <img src="minifan.png" alt="Yodevoe M02 Turbo Mini Fan">
+          </a>
+          <div class="more-card-actions">
+            <a href="yodevoe.html" class="more-card-title">YODEVOE M02 TURBO MINI FAN</a>
+            <p class="more-card-price">498.99 PHP</p>
+            <a href="https://www.tiktok.com/view/product/1733185384685798749?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919148983011090%22%2C%22sc%22%3A%22copy%22%7D&checksum=0dadb8de3f554a37be3fb978d5f974a9995f86bf16a81c35aa56181973a30788&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMO1ARhKYItlGuaebEBIIBLwEP8i1G74YKt7gtUVAVOdjujkp-QKBXaKA9a1QcVzlMa0WKII-vqCrt2RRzP_PQ-ypd9yzMArQaxtERHwuxhBf3RQ3CWTwbhx31Bpu4kBCZou0b7ESAbSZdwH6pw3Nlc9zXufBbDK7fQdFjKBynKoj_qeXdnafGUuuThemF0M6OadTB9Ba8zcwYxodc6t7Lj_Asu0EjqaUM7Lss9pF7gq7oD-gDGYBDy5ccVI91e5vAv7w9gyi9Xv9kqgYg8wf-W7cIF12I6jyn0mb6AW4JC2AmoyP4E84yXpcV8qd4IGJdS4s6iW8oSCYXUHgTrpBaDJ0ftCf26S8Jj4feY5-enmeGpV4u-llcwKZa6_M1SB_3EA3gpoEmiG1XwpOhyrPCL1gL7qnNcSu5TdYTaykjUwQQG51r4EMxnsObkA2g6mRFoA%3D%3D&og_info=%7B%22title%22%3A%22Yodevoe+M02+Turbo+Fan+Mini+Fan+155g+lightweight+small+size+portable+for+daily+use+in+Philippines%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fa0767a7759c44230b6c710cd7393f994~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=2d751aeb-f5bd-4373-8794-b7c60c4018f2&share_region=PH&social_share_type=15&timestamp=1796735298&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#yodevoe" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2 -->
+        <article class="more-card">
+          <a href="orashare.html" class="more-card-img">
+            <img src="powerbank.png" alt="Orashare PNC03 Mini Power Bank">
+          </a>
+          <div class="more-card-actions">
+            <a href="orashare.html" class="more-card-title">ORASHARE PNC03 MINI POWER BANK</a>
+            <p class="more-card-price">190 PHP</p>
+            <a href="https://www.tiktok.com/view/product/1731283393127156497?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271503431442%22%2C%22sc%22%3A%22copy%22%7D&checksum=97472b7b2bc123473df398bbfd97632c8c8ba22ed66d176b7fbd4bbef84c83a8&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMlOanhGFs2w-gdEHZBIIBL41yQi9SYn70-Fy0C5tlRyD-1mwJU7NWeL9OUasBO19je8-p1o2Lk5qqsCLcYxopIEDpexXMsymnVhZW8QJQdmbRZqA035mAubeF2RmBkkhYEbJU59S4vfHuAuaV1rHsXgvg0IAv_KJpJeNHLuIBomsx7V5gsTfFY6JrErRfgJLpWQB1mC-XWoAHJ7ESkDkv0bgBP7sddB8omGNbCz246UXAw4wS0rv2mMSARbRQlFdNNkSN1eopDcVF8PwYAqZjcenBdZUeVu0w93JjS5XNlZgjhJicdyvVQm1AQEA5szctrXe8Rscr3S5kw0lZqyUxek7SvENtmfb82B3qNxt8PpM3alBWueJ_-LlqLZqS83O0RiTn4uCGcw8q6X5nii7VqMOVfIdHZZ08btzD4MPlAQQQDGVd6SL9qzyKA1r_7h6ZLQ%3D%3D&og_info=%7B%22title%22%3A%22Orashare+PNC03+3000mAh+Mini+Power+Bank%2C+Ultra-Compact+Capsule+Portable+Charger+with+Built-in+Lightning+%26+Type-C%2C+Pocket+Portable+Charger+for+iOS+%26+Android+Devices%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fd0b7b0c0675a4e73a231801625b3da6a~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=b6addfb7-2e1e-4461-a383-d8c117d4c04f&share_region=PH&social_share_type=15&timestamp=1796735338&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#orashare" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </article>
+
+        <!-- PRODUCT 3 -->
+        <article class="more-card">
+          <a href="jspray.html" class="more-card-img">
+            <img src="Jspray.png" alt="J Spray Fragrance Body Spray">
+          </a>
+          <div class="more-card-actions">
+            <a href="jspray.html" class="more-card-title">J SPRAY FRAGRANCE BODY SPRAY</a>
+            <p class="more-card-price">80 PHP</p>
+            <a href="https://www.tiktok.com/view/product/1729390898263854551?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271503021842%22%2C%22sc%22%3A%22copy%22%7D&checksum=ec2b67562b1973ecf0eb3f18c5c118a33f77be3bea43711c58fa97b66a359f2c&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMlgyi9b3dt9OchXjaBIIBL-4AXdHO5G7l9oOTFWdPAt4H1N00LKFpqA6jECR0JAVa85Z1WfXo6VXwa7N-1vbTPlBl2a0xF9y5i3omIV__RdM8P5GKpqrTSrIJhHLs4NlD4X2rJ5JiGoAgs8q1QFblbvGwLkWrDDGVMOjYvxH1vtr8vWoWdQC4Nfz6NfaYtwOMZEuq9XByaTRL__MSiXW6oPhWXZwfXVl-pQYST6qCEXmh9BhxDKlsK3z__2cSgEIIoOSPkjsQNV42DtgkPsPg5weuxNWRa0bGVxAPVlyUnhWDeXRHwMdHmqTA2auKVwKfQhF02if5w-vk2ph2AkW5SEil3iRh4wsWoWsnzRN9cOgYWR2fz0ozmFUYI1OejsVF7J9x7m-GnFdJYPua_QXSqIpSRZbbjnadtP5thbUnnQQQ8_o-pUUGai7Rz5dmZlz2lw%3D%3D&og_info=%7B%22title%22%3A%22J+Spray+Fragrance+Body+Spray+60ml%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-general.tiktokcdn.com%5C%2Ftos-useast2a-i-hyqnpo4tzp-aiso%5C%2F17ec087b03b845c5ab1e833950776705~tplv-hyqnpo4tzp-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=a65c61c8-f7bc-474f-9498-a5c8785013c8&share_region=PH&social_share_type=15&timestamp=1796735327&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#jspray" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </article>
+
+        <!-- PRODUCT 4 -->
+        <article class="more-card">
+          <a href="metrosunnies.html" class="more-card-img">
+            <img src="metrosunnies.png" alt="MetroSunnies Zola Sunnies">
+          </a>
+          <div class="more-card-actions">
+            <a href="metrosunnies.html" class="more-card-title">METROSUNNIES ZOLA SUNNIES</a>
+            <p class="more-card-price">398.75 PHP</p>
+            <a href="https://www.tiktok.com/view/product/1730911090838768443?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271502399250%22%2C%22sc%22%3A%22copy%22%7D&checksum=1ff432f26be45479051d39a9fdef9fe932d61d86c51ad2b4f1424247313c8532&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMPlr2xPZLBJ1Z8KDkBIIBL0HjbPEOOnV4U1fdmPZjsBiBCgIU5SjG1JLbQQ3TpKiMN2YO6MqW2fEnG6Rnbr-ApKmy8lI0eR_n3inh3oX1cA6ftwLojv_nbHDkGbRIZjzwmWkvYnMTMYuKpJSrIBahu4PMO1D1G-i3bDgTpstEy8XuxaeYINLPb-vSv55UqRXm0LzwHCILsPNsdT6S2jMjWb7whvFG_am0QbyC4YK3ZZ4dmyx5G5MakRv-d-otfhqUBH78HcXnIoBR46PGTwuKAm3QvOGssgBZgvQVrK4Wy05JUo65H7IzQxx5AI0zP-_PXrzfBCxxua6ZToKh67xO8DhuMwcaW19d0WjTUN5gk1CAitUk2eW7hsxfN6xR1SLH742AG6APyvbwPeYoianQeWo-HOigeAIhnk0hBdb51QQQyKvUCbFtjSG_fiWheQLFXA%3D%3D&og_info=%7B%22title%22%3A%22MetroSunnies+Zola+Sunnies+%5C%2F+Polarized+Sunglasses+with+UV400+Protection+%5C%2F+Fashion+Eyewear+%5C%2F+Shades+for+Men+and+Women%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-va.ibyteimg.com%5C%2Ftos-maliva-i-o3syd03w52-us%5C%2F6f4452e0558d4f7d99a2677da0df38b9~tplv-o3syd03w52-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=a71623a6-bdd2-4ce5-aab6-8782e5aaba1d&share_region=PH&social_share_type=15&timestamp=1796735315&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#metrosunnies" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STILL LOOKING FOR MORE -->
+    <section>
+      <div class="showcase-banner">
+        <div class="container">
+          <h2>STILL LOOKING FOR MORE?</h2>
+        </div>
+      </div>
+
+      <div class="container showcase-body">
+        <div class="split-grid">
+          <p class="showcase-quote">
+            Head over to my TikTok Showcase to browse pieces that match your vibe. Spot something you love? Add it to your cart or check out now. After all, a wise man once said, "Money that isn't spent is just paper."
+          </p>
+
+          <div class="showcase-cta">
+            <div class="showcase-visual">
+              <span>AZEIR TIKTOK SHOWCASE</span>
+              <small>Curated Streetwear &amp; Daily Essentials</small>
+            </div>
+            <a href="https://vt.tiktok.com/ZS9fbWfuDVCJB-hJeks/" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Tiktok Link</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-banner">
+      <div class="container">
+        <div class="footer-brand">AZEIR</div>
+        <p class="footer-tagline">
+          Discover products tailored to your style and everyday needs. Browse our latest collections, explore top picks, and find what speaks to you.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Azeir Corp. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
