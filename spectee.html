@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AZEIR | SpecteeMNL T-Shirt</title>
-  <!-- Google Fonts for matching typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -15,7 +14,6 @@
       --purple-nav: #9400d3;      /* Vibrant purple top bar & primary buttons */
       --purple-dark: #4b006e;     /* Deep purple title, banners & footer */
       --purple-hover: #7a00ad;    /* Button hover shade */
-      --bg-placeholder: #d9d9d9;  /* Grey placeholder box */
       --text-dark: #111111;
       --text-white: #ffffff;
     }
@@ -118,15 +116,14 @@
 
     /* ================= PRODUCT HERO SECTION ================= */
     .product-hero {
-      padding: 0 0 36px 0;
+      padding: 24px 0 36px 0;
       text-align: center;
     }
 
     .product-image-box {
       width: 100%;
-      max-width: 820px;
-      height: 220px;
-      background-color: var(--bg-placeholder);
+      max-width: 450px;
+      height: auto;
       margin: 0 auto 28px auto;
       display: flex;
       align-items: center;
@@ -136,8 +133,10 @@
 
     .product-image-box img {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 380px;
       object-fit: contain;
+      border-radius: 8px;
     }
 
     .product-title {
@@ -300,8 +299,8 @@
         padding-bottom: 12px;
       }
 
-      .product-image-box {
-        height: 180px;
+      .product-image-box img {
+        max-height: 280px;
       }
 
       .product-intro {
@@ -322,7 +321,6 @@
     <div class="nav-container">
       <a href="index.html" class="brand-logo">AZEIR</a>
 
-      <!-- Pure CSS Mobile Menu Toggle (No JS) -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Menu">
         <span></span>
@@ -350,9 +348,9 @@
     <section class="product-hero">
       <div class="container">
         
-        <!-- Product Image Placeholder -->
+        <!-- Product Image -->
         <div class="product-image-box">
-          <!-- Replace with: <img src="your-specteemnl-image.jpg" alt="SpecteeMNL T-Shirt"> -->
+          <img src="spectee.png" alt="SpecteeMNL T-Shirt">
         </div>
 
         <!-- Product Title, Price & Short Summary -->
@@ -364,7 +362,7 @@
           Refresh your everyday wardrobe with this trendy, minimalist basic from SpecteeMNL. Featuring a relaxed boxy silhouette and a modern semi-cropped length, this plain tee offers a clean, structured drape designed to flatter both men and women.
         </p>
 
-        <!-- Action Buttons (Links ready for your URLs) -->
+        <!-- Action Buttons -->
         <div class="product-actions">
           <a href="#" class="btn btn-outline">Add to Cart</a>
           <a href="#" class="btn btn-solid">Buy</a>
