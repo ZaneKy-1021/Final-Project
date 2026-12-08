@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZEIR | Orashare PNC03 3000mAh Mini Power Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --purple-nav: #9400d3;
+      --purple-dark: #4b006e;
+      --purple-hover: #7a00ad;
+      --text-dark: #111111;
+      --text-white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .nav-container {
+      width: 94%;
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 400;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav-toggle-label span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--text-white);
+      border-radius: 2px;
+    }
+
+    .product-hero {
+      padding: 24px 0 36px 0;
+      text-align: center;
+    }
+
+    .product-image-box {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      margin: 0 auto 28px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image-box img {
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .product-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--purple-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .product-price {
+      font-style: italic;
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+    }
+
+    .product-intro {
+      max-width: 780px;
+      margin: 0 auto 55px auto;
+      font-style: italic;
+      font-size: 0.92rem;
+      text-align: left;
+      color: #222222;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 5px;
+      font-size: 1.05rem;
+      font-weight: 400;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--purple-nav);
+      border: 1px solid var(--purple-nav);
+    }
+
+    .btn-outline:hover {
+      background-color: #f8ebff;
+    }
+
+    .btn-solid {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      border: 1px solid var(--purple-nav);
+    }
+
+    .btn-solid:hover {
+      background-color: var(--purple-hover);
+    }
+
+    .section-banner {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 16px 0;
+    }
+
+    .section-banner h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .description-body {
+      padding: 36px 0 60px 0;
+    }
+
+    .description-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .specs-list {
+      list-style-type: square;
+      padding-left: 24px;
+    }
+
+    .specs-list li {
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .footer-banner {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 24px 0 28px 0;
+    }
+
+    .footer-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      font-weight: 400;
+      max-width: 900px;
+    }
+
+    .footer-bottom {
+      background-color: #ffffff;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.8rem;
+      color: #333333;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background-color: var(--purple-nav);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 5%;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .nav-links a {
+        width: 100%;
+        padding: 14px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .nav-toggle:checked ~ .nav-links {
+        max-height: 300px;
+        padding-bottom: 12px;
+      }
+
+      .product-image-box img {
+        max-height: 280px;
+      }
+
+      .product-intro {
+        margin-bottom: 32px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">AZEIR</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="clothings.html">Clothings</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="#search" class="search-icon" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero">
+      <div class="container">
+        
+        <div class="product-image-box">
+          <img src="powerbank.png" alt="Orashare PNC03 3000mAh Mini Power Bank">
+        </div>
+
+        <h1 class="product-title">ORASHARE PNC03 MINI POWER BANK</h1>
+        
+        <p class="product-price">Price: <strong>190 PHP</strong></p>
+
+        <p class="product-intro">
+          Stay powered up anywhere without carrying bulky bricks or tangled cables with the Orashare PNC03 3000mAh Mini Power Bank. Weighing just 88g in an ultra-compact lipstick-sized body, this cordless plug-and-charge portable charger features a built-in connector, a 4-segment LED battery indicator, and reliable emergency power for both iOS and Android devices.
+        </p>
+
+        <div class="product-actions">
+          <a href="cart.html#powerbank" class="btn btn-outline">Add to Cart</a>
+          <a href="https://www.tiktok.com/view/product/1731283393127156497?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271503431442%22%2C%22sc%22%3A%22copy%22%7D&checksum=97472b7b2bc123473df398bbfd97632c8c8ba22ed66d176b7fbd4bbef84c83a8&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMlOanhGFs2w-gdEHZBIIBL41yQi9SYn70-Fy0C5tlRyD-1mwJU7NWeL9OUasBO19je8-p1o2Lk5qqsCLcYxopIEDpexXMsymnVhZW8QJQdmbRZqA035mAubeF2RmBkkhYEbJU59S4vfHuAuaV1rHsXgvg0IAv_KJpJeNHLuIBomsx7V5gsTfFY6JrErRfgJLpWQB1mC-XWoAHJ7ESkDkv0bgBP7sddB8omGNbCz246UXAw4wS0rv2mMSARbRQlFdNNkSN1eopDcVF8PwYAqZjcenBdZUeVu0w93JjS5XNlZgjhJicdyvVQm1AQEA5szctrXe8Rscr3S5kw0lZqyUxek7SvENtmfb82B3qNxt8PpM3alBWueJ_-LlqLZqS83O0RiTn4uCGcw8q6X5nii7VqMOVfIdHZZ08btzD4MPlAQQQDGVd6SL9qzyKA1r_7h6ZLQ%3D%3D&og_info=%7B%22title%22%3A%22Orashare+PNC03+3000mAh+Mini+Power+Bank%2C+Ultra-Compact+Capsule+Portable+Charger+with+Built-in+Lightning+%26+Type-C%2C+Pocket+Portable+Charger+for+iOS+%26+Android+Devices%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fd0b7b0c0675a4e73a231801625b3da6a~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=b6addfb7-2e1e-4461-a383-d8c117d4c04f&share_region=PH&social_share_type=15&timestamp=1796735338&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="product-details">
+      <div class="section-banner">
+        <div class="container">
+          <h2>PRODUCT DESCRIPTION</h2>
+        </div>
+      </div>
+
+      <div class="container description-body">
+        <h3>Orashare PNC03 3000mAh Ultra-Compact Capsule Mini Power Bank</h3>
+        <ul class="specs-list">
+          <li><strong>Ultra-Light Lipstick Size:</strong> Integrated capsule build weighing only 88g—slips effortlessly into pockets, pouches, or small bags.</li>
+          <li><strong>Cordless Plug-and-Charge:</strong> Available with built-in Lightning or Type-C output connectors so you never need to carry extra cables.</li>
+          <li><strong>Battery &amp; Charging:</strong> 3000mAh lithium polymer battery with Type-C input port (supports 1 plug output and 1 port input) for reliable emergency power.</li>
+          <li><strong>Smart Details &amp; Protection:</strong> Features a 4-segment LED battery indicator to check remaining power at a glance plus a protective plug cap for added port safety.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-banner">
+      <div class="container">
+        <div class="footer-brand">AZEIR</div>
+        <p class="footer-tagline">
+          Discover products tailored to your style and everyday needs. Browse our latest collections, explore top picks, and find what speaks to you.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Azeir Corp. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
