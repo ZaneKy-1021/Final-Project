@@ -4,18 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AZEIR | Clothings</title>
-  <!-- Google Fonts for matching typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
   
   <style>
-    /* ================= RESET & VARIABLES ================= */
     :root {
-      --purple-nav: #9400d3;      /* Vibrant purple top bar & primary buttons */
-      --purple-dark: #4b006e;     /* Deep purple titles, banners & footer */
-      --purple-hover: #7a00ad;    /* Button hover shade */
-      --border-divider: #cccccc;  /* Subtle horizontal line between items */
+      --purple-nav: #9400d3;
+      --purple-dark: #4b006e;
+      --purple-hover: #7a00ad;
+      --border-divider: #cccccc;
       --text-dark: #111111;
       --text-white: #ffffff;
     }
@@ -46,7 +44,6 @@
       margin: 0 auto;
     }
 
-    /* ================= NAVIGATION BAR ================= */
     .navbar {
       background-color: var(--purple-nav);
       color: var(--text-white);
@@ -97,7 +94,6 @@
       opacity: 0.85;
     }
 
-    /* Active Page Underline Indicator */
     .nav-links a.active::after {
       content: "";
       position: absolute;
@@ -113,7 +109,6 @@
       align-items: center;
     }
 
-    /* Pure CSS Mobile Hamburger Menu */
     .nav-toggle {
       display: none;
     }
@@ -132,7 +127,6 @@
       border-radius: 2px;
     }
 
-    /* ================= PAGE HEADER BANNER ================= */
     .page-banner {
       background-color: var(--purple-dark);
       color: var(--text-white);
@@ -146,7 +140,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* ================= CLOTHINGS CATALOG LIST ================= */
     .catalog-section {
       padding: 20px 0 60px 0;
     }
@@ -163,7 +156,6 @@
       border-bottom: none;
     }
 
-    /* Left Column: Product Image */
     .catalog-image {
       flex: 0 0 380px;
       max-width: 380px;
@@ -185,7 +177,6 @@
       display: block;
     }
 
-    /* Right Column: Info & Stacked Buttons */
     .catalog-details {
       flex: 1;
       display: flex;
@@ -227,7 +218,6 @@
       max-width: 680px;
     }
 
-    /* Stacked Action Buttons (Buy first, Add to Cart below) */
     .item-actions {
       display: flex;
       flex-direction: column;
@@ -268,7 +258,6 @@
       background-color: #f8ebff;
     }
 
-    /* ================= FOOTER ================= */
     .footer-banner {
       background-color: var(--purple-dark);
       color: var(--text-white);
@@ -297,7 +286,6 @@
       color: #333333;
     }
 
-    /* ================= RESPONSIVE (TABLET & MOBILE) ================= */
     @media (max-width: 768px) {
       .nav-toggle-label {
         display: flex;
@@ -358,12 +346,10 @@
 </head>
 <body>
 
-  <!-- ================= HEADER / NAVIGATION ================= -->
   <header class="navbar">
     <div class="nav-container">
       <a href="index.html" class="brand-logo">AZEIR</a>
 
-      <!-- Pure CSS Mobile Menu Toggle (No JS) -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Menu">
         <span></span>
@@ -386,14 +372,12 @@
     </div>
   </header>
 
-  <!-- ================= PAGE BANNER ================= -->
   <div class="page-banner">
     <div class="container">
       <h1>Clothings</h1>
     </div>
   </div>
 
-  <!-- ================= MAIN CATALOG LIST ================= -->
   <main class="catalog-section">
     <div class="container">
 
@@ -411,7 +395,7 @@
             Upgrade your everyday rotation with this American retro-inspired graphic tee. Featuring a modern boxy, slightly cropped silhouette and a bold "Blue Lips" dark-series print, it blends effortless comfort with edgy street style. Designed as a versatile unisex piece, it is ideal for casual solo wear or matching couple outfits.
           </p>
           <div class="item-actions">
-            <a href="lostchild.html" class="btn btn-solid">Buy</a>
+            <a href="https://www.tiktok.com/view/product/1730769698740995597?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007708029575927203592%22%2C%22sc%22%3A%22copy%22%7D&checksum=1194aaf988c8142c9c868c977ad9a27e2218ba76dd22de313499dad260c1d4b0&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQM88nQMkMpMeOtIWk-BIIBL-2YACHUNN2neAM21Mf5PgIigy4_G5QSmYQojZMZDD3SmKzmHy97ozXyOXCIpZgyEuMjz6g_t9lZi_HyykA3ZZy52MFBY2pLbzQGR_XBBDF4HpTgq3O2JxTtuouCTyouwQCXfCywqh8XjLhPwVcXnQtd_3E7pHrXXWCKKng6rLcVATXPVNXS50Y5iGnQsHT6KQt5GQ0FD0pNfBKye9mwZOPc8iXHOG8ALaWSViFi01TanY9hMvubv1pcIkS9HcuHWdBrhs1MblgH2dpmq_HmarHffIVfkWNfKisgTuJn1K5OZQ6O_Fgte9T4ehJtZuIMyE2ZG4LoPU2qpQf77ZDJ-YqRCoYLXEMrdTpFTXrm4-iar4GcR46BR7ODnChusSvVaqz_9P8WZ5PeJibBUNUCJgQQ-s0STcuYMzBfoSgtjNK_1A%3D%3D&og_info=%7B%22title%22%3A%22Male+and+female+couple+outfit+Boxy+Cropped+Blue+Lips+TshirtLOSTCHILD%5C%22TLG%5C%22Fashion+T-SHIRT+American+retro+darkseriescasual+loose+short+Tshirt+Top+Short+SleeveMenswwear+Lingerie+ManStreetwea+CasualStreetwear+Summer+Crewneck+RoundNeck+Cotton+Clothing+Unisex%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2F10b026f3bfda4a54b1d173935e890cfe~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=06bd8a47-cd69-4d19-a199-be1c7b6c705c&share_region=PH&social_share_type=15&timestamp=1794665617&trackParams=%7B%22traffic_source%22%3A3%2C%22traffic_source_list%22%3A%5B3%5D%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
             <a href="cart.html#lostchild" class="btn btn-outline">Add to Cart</a>
           </div>
         </div>
@@ -431,7 +415,7 @@
             Elevate your daily streetwear lineup with this clean, versatile essential from WASSUP.Fashion. Cut in a modern boxy and cropped silhouette with an oversized feel, this basic round-neck top delivers an effortless, contemporary drape suitable for both men and women.
           </p>
           <div class="item-actions">
-            <a href="wassup.html" class="btn btn-solid">Buy</a>
+            <a href="https://www.tiktok.com/view/product/1732401522125932463?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007708029806402881332%22%2C%22sc%22%3A%22copy%22%7D&checksum=20fc20aada8938b8c90702700724dbbc7ab09a6369414c3361a55eb6b18b716c&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMzmZIBkOx1ELRBiWnBIIBLzAQ5Cd5NVcTqIgYy9fgF_gshN3Im5ptPClbJMKZIza-NAZ9CZmrQ_EOzQdmZcuMqYdiY-o6P2uB9ByVHWoEKUAfp0GWecxPi2nH8T4UT7LGIM6GIjCLLbSxz76pI5qVgeuSz-8SoyJc8B0qcksHHTZobKFc_Go4fIoU6HcGhp0SJwUXFfeK7jAl9grnmKWuTAhvNqiTCX0Xke59L3wrTLDvDnqjRCAJEKGAwEAznb8RMdDj09aNkv99k920m2G9YpLJQP7TxZ6XZ06d9IREsXd0011vvTA3Std6UnfL_UrngcdnaxLOi2ImSXD7ksL1fEPzSxyiDQQLqs5dXGifVhhUI4Gfh1a6sNWJ6zVrLU5BMSRhJyzqRgeLGWUnb11UR1uhK8xwhAvm60zN5cNnFQQQe2AGnm14NzxuIxNSCTg0Yw%3D%3D&og_info=%7B%22title%22%3A%22WASSUP+Boxy+Cropped+Shirts+Oversized+Round++Neck+Tops+For+Men+and+Women%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fd824909371374571a5a421ec601d909c~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=393b010e-37e8-4342-8e92-4138f8ec7bc1&share_region=PH&social_share_type=15&timestamp=1794665604&trackParams=%7B%22traffic_source%22%3A3%2C%22traffic_source_list%22%3A%5B3%5D%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
             <a href="cart.html#wassup" class="btn btn-outline">Add to Cart</a>
           </div>
         </div>
@@ -451,7 +435,7 @@
             Refresh your everyday wardrobe with this trendy, minimalist basic from SpecteeMNL. Featuring a relaxed boxy silhouette and a modern semi-cropped length, this plain tee offers a clean, structured drape designed to flatter both men and women.
           </p>
           <div class="item-actions">
-            <a href="spectee.html" class="btn btn-solid">Buy</a>
+            <a href="https://www.tiktok.com/view/product/1730427803281099681?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007708029460159858450%22%2C%22sc%22%3A%22copy%22%7D&checksum=8938d391808441b8238d6a89e8c9b1bd572b26de5889d44ef972d2efa7861e61&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQM1a4pxGQzQw4R3-VVBIIBL1_MtTUVeJmmIQLg7MhPvjY-u5PlPeoM3UFCNUXnnFgyLE6TmE9J9A_KHBjlQMRlS_RMNt51H1ebS4EcxLox6ZLfGRVCHkP4PVY1zgUy_Z_DvY_vLP7cShFu0oIuy8dplg4VaDTQpW-wkThGhSo9dBrjyHYBB2BHKBj5AN3aga4n4un3T65EX0OTVapTIcNkkg0UP1Ko61wPbRJ_mygSzc5maNrBYU5c2GKl618ScXjmEYNXs-pWwfego4R7hPu-sjvAdj8oKVkaTzHGfZAKxhd9CKbi6wMRBZ3DYJIofUF0SGQfnM-YKL7nmkQ15q_ijsPDSOzK9zGmqxXiLjYAG5LTXT3z9HRSwxOSqVUXC4XpRQdYIPjJhbV77nE7y04Cl00x_YdWAoQDMeQYiTOXRAQQwg7wuG3nNWSrz5ra9-g31Q%3D%3D&og_info=%7B%22title%22%3A%22SpecteeMNL+PLAIN+Boxy+Shirt+%7C+Semi-Cropped+%7C+Unisex+Shirt+for+Men+%26+Women+%7C+Trendy+Tshirt%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-va.ibyteimg.com%5C%2Ftos-maliva-i-o3syd03w52-us%5C%2F568d76c859aa41f0983f272c9f9ec20e~tplv-o3syd03w52-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=913650a1-7d63-4f39-9351-199dbb0c4067&share_region=PH&social_share_type=15&timestamp=1794665588&trackParams=%7B%22traffic_source%22%3A3%2C%22traffic_source_list%22%3A%5B3%5D%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
             <a href="cart.html#spectee" class="btn btn-outline">Add to Cart</a>
           </div>
         </div>
@@ -471,7 +455,7 @@
             Elevate your smart-casual wardrobe with this trendy knitted polo shirt from TOPSHION. Designed with a classic lapel collar and a clean solid-color finish, this short-sleeved top blends breathable summer comfort with effortless everyday versatility.
           </p>
           <div class="item-actions">
-            <a href="topshion.html" class="btn btn-solid">Buy</a>
+            <a href="https://vt.tiktok.com/ZS9fb7ML4qcwt-JNvYq/" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
             <a href="cart.html#topshion" class="btn btn-outline">Add to Cart</a>
           </div>
         </div>
@@ -480,7 +464,6 @@
     </div>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="footer-banner">
       <div class="container">
