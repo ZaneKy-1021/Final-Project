@@ -1,1 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZEIR | Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --purple-nav: #9400d3;
+      --purple-dark: #4b006e;
+      --purple-hover: #7a00ad;
+      --border-divider: #cccccc;
+      --text-dark: #111111;
+      --text-white: #ffffff;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .nav-container {
+      width: 94%;
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      height: 100%;
+    }
+
+    .nav-links a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 400;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.85;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--text-white);
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav-toggle-label span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--text-white);
+      border-radius: 2px;
+    }
+
+    .page-banner {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 14px 0;
+    }
+
+    .page-banner h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .catalog-section {
+      padding: 20px 0 60px 0;
+    }
+
+    .catalog-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 36px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .catalog-item:last-child {
+      border-bottom: none;
+    }
+
+    .catalog-image {
+      flex: 0 0 380px;
+      max-width: 380px;
+      display: block;
+      background-color: #f7f7f7;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .catalog-image:hover {
+      transform: scale(1.015);
+    }
+
+    .catalog-image img {
+      width: 100%;
+      height: 290px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .catalog-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .item-title-link {
+      text-decoration: none;
+      color: var(--purple-dark);
+      transition: opacity 0.2s ease;
+    }
+
+    .item-title-link:hover {
+      opacity: 0.8;
+    }
+
+    .item-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .item-price {
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .item-desc {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #222222;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: 400;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-solid {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      border: 1px solid var(--purple-nav);
+    }
+
+    .btn-solid:hover {
+      background-color: var(--purple-hover);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--purple-nav);
+      border: 1px solid var(--purple-nav);
+    }
+
+    .btn-outline:hover {
+      background-color: #f8ebff;
+    }
+
+    .footer-banner {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 24px 0 28px 0;
+    }
+
+    .footer-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      font-weight: 400;
+      max-width: 900px;
+    }
+
+    .footer-bottom {
+      background-color: #ffffff;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.8rem;
+      color: #333333;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: auto;
+        background-color: var(--purple-nav);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 5%;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .nav-links a {
+        width: 100%;
+        height: auto;
+        padding: 14px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .nav-links a.active::after {
+        display: none;
+      }
+
+      .nav-toggle:checked ~ .nav-links {
+        max-height: 300px;
+        padding-bottom: 12px;
+      }
+
+      .catalog-item {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .catalog-image {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .catalog-image img {
+        height: 240px;
+      }
+
+      .item-actions {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">AZEIR</a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="clothings.html">Clothings</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="#search" class="search-icon" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="container">
+      <h1>Products</h1>
+    </div>
+  </div>
+
+  <main class="catalog-section">
+    <div class="container">
+
+      <!-- ITEM 1: YODEVOE M02 TURBO MINI FAN -->
+      <article class="catalog-item">
+        <a href="yodevoe.html" class="catalog-image">
+          <img src="minifan.png" alt="Yodevoe M02 Turbo Fan Mini Fan">
+        </a>
+        <div class="catalog-details">
+          <a href="yodevoe.html" class="item-title-link">
+            <h2 class="item-title">YODEVOE M02 TURBO MINI FAN</h2>
+          </a>
+          <p class="item-price">Price: <strong>498.99 PHP</strong></p>
+          <p class="item-desc">
+            Beat tropical heat anywhere you go with the Yodevoe M02 Palm-Sized Portable Turbo Fan. Weighing just 155g in a compact body smaller than your palm, it combines a 15,910 RPM high-speed motor with 100 adjustable wind levels and up to 15 hours of battery life—giving you effortless, all-day cooling comfort wherever your commute or travels take you.
+          </p>
+          <div class="item-actions">
+            <a href="https://www.tiktok.com/view/product/1733185384685798749?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919148983011090%22%2C%22sc%22%3A%22copy%22%7D&checksum=0dadb8de3f554a37be3fb978d5f974a9995f86bf16a81c35aa56181973a30788&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMO1ARhKYItlGuaebEBIIBLwEP8i1G74YKt7gtUVAVOdjujkp-QKBXaKA9a1QcVzlMa0WKII-vqCrt2RRzP_PQ-ypd9yzMArQaxtERHwuxhBf3RQ3CWTwbhx31Bpu4kBCZou0b7ESAbSZdwH6pw3Nlc9zXufBbDK7fQdFjKBynKoj_qeXdnafGUuuThemF0M6OadTB9Ba8zcwYxodc6t7Lj_Asu0EjqaUM7Lss9pF7gq7oD-gDGYBDy5ccVI91e5vAv7w9gyi9Xv9kqgYg8wf-W7cIF12I6jyn0mb6AW4JC2AmoyP4E84yXpcV8qd4IGJdS4s6iW8oSCYXUHgTrpBaDJ0ftCf26S8Jj4feY5-enmeGpV4u-llcwKZa6_M1SB_3EA3gpoEmiG1XwpOhyrPCL1gL7qnNcSu5TdYTaykjUwQQG51r4EMxnsObkA2g6mRFoA%3D%3D&og_info=%7B%22title%22%3A%22Yodevoe+M02+Turbo+Fan+Mini+Fan+155g+lightweight+small+size+portable+for+daily+use+in+Philippines%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fa0767a7759c44230b6c710cd7393f994~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=2d751aeb-f5bd-4373-8794-b7c60c4018f2&share_region=PH&social_share_type=15&timestamp=1796735298&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#minifan" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ITEM 2: ORASHARE PNC03 MINI POWER BANK -->
+      <article class="catalog-item">
+        <a href="orashare.html" class="catalog-image">
+          <img src="powerbank.png" alt="Orashare PNC03 3000mAh Mini Power Bank">
+        </a>
+        <div class="catalog-details">
+          <a href="orashare.html" class="item-title-link">
+            <h2 class="item-title">ORASHARE PNC03 MINI POWER BANK</h2>
+          </a>
+          <p class="item-price">Price: <strong>190 PHP</strong></p>
+          <p class="item-desc">
+            Stay powered up anywhere without carrying bulky bricks or tangled cables with the Orashare PNC03 3000mAh Mini Power Bank. Weighing just 88g in an ultra-compact lipstick-sized body, this cordless plug-and-charge portable charger features a built-in connector, a 4-segment LED battery indicator, and reliable emergency power for both iOS and Android devices.
+          </p>
+          <div class="item-actions">
+            <a href="https://www.tiktok.com/view/product/1731283393127156497?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271503431442%22%2C%22sc%22%3A%22copy%22%7D&checksum=97472b7b2bc123473df398bbfd97632c8c8ba22ed66d176b7fbd4bbef84c83a8&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMlOanhGFs2w-gdEHZBIIBL41yQi9SYn70-Fy0C5tlRyD-1mwJU7NWeL9OUasBO19je8-p1o2Lk5qqsCLcYxopIEDpexXMsymnVhZW8QJQdmbRZqA035mAubeF2RmBkkhYEbJU59S4vfHuAuaV1rHsXgvg0IAv_KJpJeNHLuIBomsx7V5gsTfFY6JrErRfgJLpWQB1mC-XWoAHJ7ESkDkv0bgBP7sddB8omGNbCz246UXAw4wS0rv2mMSARbRQlFdNNkSN1eopDcVF8PwYAqZjcenBdZUeVu0w93JjS5XNlZgjhJicdyvVQm1AQEA5szctrXe8Rscr3S5kw0lZqyUxek7SvENtmfb82B3qNxt8PpM3alBWueJ_-LlqLZqS83O0RiTn4uCGcw8q6X5nii7VqMOVfIdHZZ08btzD4MPlAQQQDGVd6SL9qzyKA1r_7h6ZLQ%3D%3D&og_info=%7B%22title%22%3A%22Orashare+PNC03+3000mAh+Mini+Power+Bank%2C+Ultra-Compact+Capsule+Portable+Charger+with+Built-in+Lightning+%26+Type-C%2C+Pocket+Portable+Charger+for+iOS+%26+Android+Devices%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-sg.ibyteimg.com%5C%2Ftos-alisg-i-aphluv4xwc-sg%5C%2Fd0b7b0c0675a4e73a231801625b3da6a~tplv-aphluv4xwc-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=b6addfb7-2e1e-4461-a383-d8c117d4c04f&share_region=PH&social_share_type=15&timestamp=1796735338&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#powerbank" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ITEM 3: J SPRAY FRAGRANCE BODY SPRAY -->
+      <article class="catalog-item">
+        <a href="jspray.html" class="catalog-image">
+          <img src="Jspray.png" alt="J Spray Fragrance Body Spray 60ml">
+        </a>
+        <div class="catalog-details">
+          <a href="jspray.html" class="item-title-link">
+            <h2 class="item-title">J SPRAY FRAGRANCE BODY SPRAY</h2>
+          </a>
+          <p class="item-price">Price: <strong>80 PHP</strong></p>
+          <p class="item-desc">
+            Stay fresh and confident all day with J Spray Fragrance Deo Body Spray in a compact 60ml travel-ready bottle. Formulated with a clean, invigorating scent profile and FDA-approved quality, this pocket-sized body spray delivers instant odor protection and refreshing fragrance whenever you need a quick pick-me-up on the go.
+          </p>
+          <div class="item-actions">
+            <a href="https://www.tiktok.com/view/product/1729390898263854551?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271503021842%22%2C%22sc%22%3A%22copy%22%7D&checksum=ec2b67562b1973ecf0eb3f18c5c118a33f77be3bea43711c58fa97b66a359f2c&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMlgyi9b3dt9OchXjaBIIBL-4AXdHO5G7l9oOTFWdPAt4H1N00LKFpqA6jECR0JAVa85Z1WfXo6VXwa7N-1vbTPlBl2a0xF9y5i3omIV__RdM8P5GKpqrTSrIJhHLs4NlD4X2rJ5JiGoAgs8q1QFblbvGwLkWrDDGVMOjYvxH1vtr8vWoWdQC4Nfz6NfaYtwOMZEuq9XByaTRL__MSiXW6oPhWXZwfXVl-pQYST6qCEXmh9BhxDKlsK3z__2cSgEIIoOSPkjsQNV42DtgkPsPg5weuxNWRa0bGVxAPVlyUnhWDeXRHwMdHmqTA2auKVwKfQhF02if5w-vk2ph2AkW5SEil3iRh4wsWoWsnzRN9cOgYWR2fz0ozmFUYI1OejsVF7J9x7m-GnFdJYPua_QXSqIpSRZbbjnadtP5thbUnnQQQ8_o-pUUGai7Rz5dmZlz2lw%3D%3D&og_info=%7B%22title%22%3A%22J+Spray+Fragrance+Body+Spray+60ml%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-general.tiktokcdn.com%5C%2Ftos-useast2a-i-hyqnpo4tzp-aiso%5C%2F17ec087b03b845c5ab1e833950776705~tplv-hyqnpo4tzp-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=a65c61c8-f7bc-474f-9498-a5c8785013c8&share_region=PH&social_share_type=15&timestamp=1796735327&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#jspray" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ITEM 4: METROSUNNIES ZOLA SUNNIES -->
+      <article class="catalog-item">
+        <a href="metrosunnies.html" class="catalog-image">
+          <img src="metrosunnies.png" alt="MetroSunnies Zola Sunnies Polarized Sunglasses">
+        </a>
+        <div class="catalog-details">
+          <a href="metrosunnies.html" class="item-title-link">
+            <h2 class="item-title">METROSUNNIES ZOLA SUNNIES</h2>
+          </a>
+          <p class="item-price">Price: <strong>398.75 PHP</strong></p>
+          <p class="item-desc">
+            Elevate your everyday look while keeping your eyes shielded from harsh glare with the MetroSunnies Zola Polarized Sunglasses. Combining a sleek, modern unisex silhouette with dark-tinted UV400 polarized lenses and water-resistant polycarbonate durability, these shades deliver crisp visual comfort whether you are driving, strolling the city, or spending a sunny day at the beach.
+          </p>
+          <div class="item-actions">
+            <a href="https://www.tiktok.com/view/product/1730911090838768443?_d=f1jljcbj16dk07&_svg=1&chain_key=%7B%22t%22%3A1%2C%22k%22%3A%22000000000000000007716919271502399250%22%2C%22sc%22%3A%22copy%22%7D&checksum=1ff432f26be45479051d39a9fdef9fe932d61d86c51ad2b4f1424247313c8532&crm_scenario=cGRwX3NoYXJlXzczNzkyMTc3OTg0OTU4ODAxOTc%3D&crm_type=share&encode_params=MIIBUwQMPlr2xPZLBJ1Z8KDkBIIBL0HjbPEOOnV4U1fdmPZjsBiBCgIU5SjG1JLbQQ3TpKiMN2YO6MqW2fEnG6Rnbr-ApKmy8lI0eR_n3inh3oX1cA6ftwLojv_nbHDkGbRIZjzwmWkvYnMTMYuKpJSrIBahu4PMO1D1G-i3bDgTpstEy8XuxaeYINLPb-vSv55UqRXm0LzwHCILsPNsdT6S2jMjWb7whvFG_am0QbyC4YK3ZZ4dmyx5G5MakRv-d-otfhqUBH78HcXnIoBR46PGTwuKAm3QvOGssgBZgvQVrK4Wy05JUo65H7IzQxx5AI0zP-_PXrzfBCxxua6ZToKh67xO8DhuMwcaW19d0WjTUN5gk1CAitUk2eW7hsxfN6xR1SLH742AG6APyvbwPeYoianQeWo-HOigeAIhnk0hBdb51QQQyKvUCbFtjSG_fiWheQLFXA%3D%3D&og_info=%7B%22title%22%3A%22MetroSunnies+Zola+Sunnies+%5C%2F+Polarized+Sunglasses+with+UV400+Protection+%5C%2F+Fashion+Eyewear+%5C%2F+Shades+for+Men+and+Women%22%2C%22image%22%3A%22https%3A%5C%2F%5C%2Fp16-oec-va.ibyteimg.com%5C%2Ftos-maliva-i-o3syd03w52-us%5C%2F6f4452e0558d4f7d99a2677da0df38b9~tplv-o3syd03w52-resize-webp%3A260%3A260.webp%3Fdr%3D15582%26t%3D555f072d%26ps%3D933b5bde%26shp%3D7745054a%26shcp%3D9b759fb9%26idc%3Dmy%26from%3D2001012042%22%7D&sec_user_id=MS4wLjABAAAA7_VeRDEmhLR6pDfBdvFF3GA3tRIZ9LrFzoK0mTX2EE5sAtuefkD2ANXbMt8SejKM&share_app_id=1180&share_iid=7661283688210827015&share_link_id=a71623a6-bdd2-4ce5-aab6-8782e5aaba1d&share_region=PH&social_share_type=15&timestamp=1796735315&trackParams=%7B%22traffic_source_list%22%3A%5B3%5D%2C%22traffic_source%22%3A3%2C%22enable_shop_tab_popup%22%3A1%2C%22device_id%22%3A%227601468597521319432%22%7D&u_code=eegfkkddch8386&ug_btm=b0813%2Cb6661&ugbiz_name=UNKNOWN&unique_id=_justinedecipeda&user_id=7379217798495880197&utm_campaign=client_share&utm_medium=android&utm_source=copy" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Buy</a>
+            <a href="cart.html#metrosunnies" class="btn btn-outline">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-banner">
+      <div class="container">
+        <div class="footer-brand">AZEIR</div>
+        <p class="footer-tagline">
+          Discover products tailored to your style and everyday needs. Browse our latest collections, explore top picks, and find what speaks to you.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Azeir Corp. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
