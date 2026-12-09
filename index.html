@@ -152,14 +152,96 @@
       border-radius: 2px;
     }
 
-    /* HERO BANNER */
+    /* HERO BANNER WITH PROMOTIONAL OVERLAY */
     .hero-banner {
       width: 100%;
-      height: 400px;
+      min-height: 430px;
+      padding: 96px 0 54px 0;
       background:
+        linear-gradient(90deg, rgba(21, 0, 36, 0.85) 0%, rgba(46, 0, 79, 0.65) 55%, rgba(21, 0, 36, 0.35) 100%),
         url('banner.png') center/cover no-repeat,
         linear-gradient(125deg, #2e004f 0%, #9400d3 28%, #150024 52%, #b026ff 76%, #2e004f 100%);
       border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      color: var(--text-white);
+    }
+
+    .hero-promo {
+      max-width: 620px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: #f3e6ff;
+      margin-bottom: 26px;
+      max-width: 540px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .hero-btn-primary {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+      border: 1px solid var(--purple-nav);
+      box-shadow: 0 4px 15px rgba(148, 0, 211, 0.45);
+    }
+
+    .hero-btn-primary:hover {
+      background-color: var(--purple-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-btn-secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-btn-secondary:hover {
+      background-color: #ffffff;
+      color: var(--purple-dark);
     }
 
     /* BUTTONS */
@@ -577,7 +659,12 @@
       }
 
       .hero-banner {
-        height: 250px;
+        min-height: 360px;
+        padding: 88px 0 40px 0;
+      }
+
+      .hero-btn {
+        width: 100%;
       }
 
       .split-grid {
@@ -644,13 +731,27 @@
   <main>
 
     <!-- HERO BANNER -->
-    <div class="hero-banner" role="img" aria-label="AZEIR Featured Banner"></div>
+    <section class="hero-banner" aria-label="AZEIR Featured Banner">
+      <div class="container">
+        <div class="hero-promo">
+          <span class="hero-badge">New Drops &amp; Daily Steals</span>
+          <h1 class="hero-title">Streetwear &amp; Essentials Made For You</h1>
+          <p class="hero-subtitle">
+            Upgrade your daily rotation with boxy tees, knitted polos, and viral pocket finds starting at just 80 PHP.
+          </p>
+          <div class="hero-actions">
+            <a href="clothings.html" class="hero-btn hero-btn-primary">Shop Clothings</a>
+            <a href="products.html" class="hero-btn hero-btn-secondary">Explore Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- FIND YOUR STYLE (CLOTHINGS SLIDESHOW) -->
     <section class="style-section">
       <div class="container split-grid">
         <div class="split-text">
-          <h1 class="section-display-title">Find Your Style</h1>
+          <h2 class="section-display-title">Find Your Style</h2>
           <p class="split-desc">
             Browse through a wide selection of products and keep an eye out for the pieces that catch your attention. Explore different designs, compare your favorites, and discover the items that best match your personal taste.
           </p>
@@ -839,6 +940,7 @@
       <p>&copy; 2026 Azeir Corp. All rights reserved.</p>
     </div>
   </footer>
-<script src="script.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
