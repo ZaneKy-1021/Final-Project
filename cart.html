@@ -381,6 +381,181 @@
       .btn-buy {
         width: 100%;
       }
+      /* PURE-CSS SEARCH MODAL */
+    .search-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 0, 35, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .search-modal:target {
+      display: flex;
+    }
+
+    .search-backdrop {
+      position: absolute;
+      inset: 0;
+      cursor: default;
+    }
+
+    .search-dialog {
+      position: relative;
+      z-index: 1;
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-header {
+      background-color: var(--purple-dark);
+      color: var(--text-white);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .search-close {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-close:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .search-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+    }
+
+    .search-radio {
+      display: none;
+    }
+
+    .search-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .filter-tab {
+      padding: 6px 16px;
+      border: 1px solid var(--purple-nav);
+      border-radius: 20px;
+      font-size: 0.88rem;
+      color: var(--purple-nav);
+      background-color: #ffffff;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      background-color: #f8ebff;
+    }
+
+    #filter-all:checked ~ .search-filters label[for="filter-all"],
+    #filter-clothings:checked ~ .search-filters label[for="filter-clothings"],
+    #filter-products:checked ~ .search-filters label[for="filter-products"] {
+      background-color: var(--purple-nav);
+      color: var(--text-white);
+    }
+
+    /* Filter visibility logic */
+    #filter-clothings:checked ~ .search-results .item-product,
+    #filter-products:checked ~ .search-results .item-clothing {
+      display: none;
+    }
+
+    .search-results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-result-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border: 1px solid #e6e6e6;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+    }
+
+    .search-result-card:hover {
+      border-color: var(--purple-nav);
+      background-color: #faf2ff;
+      transform: translateX(3px);
+    }
+
+    .search-result-card img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .search-result-info {
+      flex: 1;
+    }
+
+    .search-result-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      color: var(--purple-dark);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .search-result-meta {
+      font-size: 0.85rem;
+      color: #555555;
+      font-style: italic;
+    }
+
+    .search-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background-color: #f0d9ff;
+      color: var(--purple-dark);
+      flex-shrink: 0;
+    }
     }
   </style>
 </head>
@@ -560,6 +735,104 @@
       <p>&copy; 2026 Azeir Corp. All rights reserved.</p>
     </div>
   </footer>
+<!-- PURE-CSS SEARCH MODAL -->
+  <div id="search" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <a href="#" class="search-backdrop" aria-label="Close Search"></a>
 
+    <div class="search-dialog">
+      <div class="search-header">
+        <h2 id="search-title">Browse AZEIR Catalog</h2>
+        <a href="#" class="search-close" aria-label="Close Search">&times;</a>
+      </div>
+
+      <div class="search-body">
+        <input type="radio" name="catalog-filter" id="filter-all" class="search-radio" checked>
+        <input type="radio" name="catalog-filter" id="filter-clothings" class="search-radio">
+        <input type="radio" name="catalog-filter" id="filter-products" class="search-radio">
+
+        <div class="search-filters">
+          <label for="filter-all" class="filter-tab">All Items (8)</label>
+          <label for="filter-clothings" class="filter-tab">Clothings (4)</label>
+          <label for="filter-products" class="filter-tab">Products (4)</label>
+        </div>
+
+        <div class="search-results">
+          <!-- CLOTHINGS -->
+          <a href="lostchild.html" class="search-result-card item-clothing">
+            <img src="lostchild.png" alt="LOSTCHILD TLG">
+            <div class="search-result-info">
+              <div class="search-result-title">LOSTCHILD "TLG"</div>
+              <div class="search-result-meta">204 - 250 PHP &bull; Boxy Cropped Tee</div>
+            </div>
+            <span class="search-badge">Clothing</span>
+          </a>
+
+          <a href="wassup.html" class="search-result-card item-clothing">
+            <img src="wassup.png" alt="WASSUP T-Shirt">
+            <div class="search-result-info">
+              <div class="search-result-title">WASSUP T-SHIRT</div>
+              <div class="search-result-meta">148 PHP &bull; Basic Boxy Cropped Tee</div>
+            </div>
+            <span class="search-badge">Clothing</span>
+          </a>
+
+          <a href="spectee.html" class="search-result-card item-clothing">
+            <img src="spectee.png" alt="SpecteeMNL T-Shirt">
+            <div class="search-result-info">
+              <div class="search-result-title">SPECTEEMNL T-SHIRT</div>
+              <div class="search-result-meta">159 PHP &bull; Plain Semi-Cropped Tee</div>
+            </div>
+            <span class="search-badge">Clothing</span>
+          </a>
+
+          <a href="topshion.html" class="search-result-card item-clothing">
+            <img src="topshion.png" alt="TOPSHION Polo Shirt">
+            <div class="search-result-info">
+              <div class="search-result-title">TOPSHION POLO SHIRT</div>
+              <div class="search-result-meta">168 PHP &bull; Mens Retro Knitted Polo</div>
+            </div>
+            <span class="search-badge">Clothing</span>
+          </a>
+
+          <!-- PRODUCTS -->
+          <a href="yodevoe.html" class="search-result-card item-product">
+            <img src="minifan.png" alt="Yodevoe M02 Turbo Mini Fan">
+            <div class="search-result-info">
+              <div class="search-result-title">YODEVOE M02 TURBO MINI FAN</div>
+              <div class="search-result-meta">498.99 PHP &bull; 155g Portable Turbo Fan</div>
+            </div>
+            <span class="search-badge">Product</span>
+          </a>
+
+          <a href="orashare.html" class="search-result-card item-product">
+            <img src="powerbank.png" alt="Orashare PNC03 Mini Power Bank">
+            <div class="search-result-info">
+              <div class="search-result-title">ORASHARE PNC03 MINI POWER BANK</div>
+              <div class="search-result-meta">190 PHP &bull; 3000mAh Capsule Charger</div>
+            </div>
+            <span class="search-badge">Product</span>
+          </a>
+
+          <a href="jspray.html" class="search-result-card item-product">
+            <img src="Jspray.png" alt="J Spray Fragrance Body Spray">
+            <div class="search-result-info">
+              <div class="search-result-title">J SPRAY FRAGRANCE BODY SPRAY</div>
+              <div class="search-result-meta">80 PHP &bull; 60ml Deo Body Spray</div>
+            </div>
+            <span class="search-badge">Product</span>
+          </a>
+
+          <a href="metrosunnies.html" class="search-result-card item-product">
+            <img src="metrosunnies.png" alt="MetroSunnies Zola Sunnies">
+            <div class="search-result-info">
+              <div class="search-result-title">METROSUNNIES ZOLA SUNNIES</div>
+              <div class="search-result-meta">398.75 PHP &bull; UV400 Polarized Sunglasses</div>
+            </div>
+            <span class="search-badge">Product</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
